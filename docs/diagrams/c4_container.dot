@@ -14,7 +14,7 @@ digraph C4cont {
   kag [label=<<B>Kaggle CSV</B><BR/><FONT POINT-SIZE="8">[External System]</FONT><BR/>./data/raw/*.csv>, fillcolor="#8a8a8a", color="#6b6b6b"];
   om  [label=<<B>Open-Meteo API</B><BR/><FONT POINT-SIZE="8">[External System]</FONT>>, fillcolor="#8a8a8a", color="#6b6b6b"];
   {rank=same; users; de}
-  users -> dash [label="Переглядає дашборд\n[HTTP :8501]"];
+  users -> dash [label="Переглядає дашборд\n[HTTP :8080]"];
   users -> api  [label="Інтеграції, Swagger\n[HTTP/JSON :8000]", style=dashed];
   de -> etl     [label="docker compose up"];
   dash -> api   [label="GET /api/v1/…\n[HTTP/JSON]"];

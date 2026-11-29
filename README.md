@@ -26,7 +26,7 @@
    ```
    Перший запуск: ETL завантажить CSV і погоду в PostgreSQL. Це займає кілька хвилин.
 3. Відкрийте:
-   - дашборд: http://localhost:8501
+   - дашборд: http://localhost:8080
    - документацію API (Swagger): http://localhost:8000/docs
 
 Повторне завантаження даних: `docker compose down -v && docker compose up --build`.

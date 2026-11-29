@@ -1,0 +1,1019 @@
+{
+ "q01_driver_standings": {
+  "rows_total": 24,
+  "rows": [
+   {
+    "driver_id": 830,
+    "driver": "Max Verstappen",
+    "nationality": "Dutch",
+    "constructor": "Red Bull",
+    "starts": 24,
+    "race_points": 399.0,
+    "wins": 9,
+    "podiums": 14,
+    "dnf": 1,
+    "championship_points": 437.0,
+    "championship_position": 1
+   },
+   {
+    "driver_id": 846,
+    "driver": "Lando Norris",
+    "nationality": "British",
+    "constructor": "McLaren",
+    "starts": 24,
+    "race_points": 344.0,
+    "wins": 4,
+    "podiums": 13,
+    "dnf": 0,
+    "championship_points": 374.0,
+    "championship_position": 2
+   },
+   {
+    "driver_id": 844,
+    "driver": "Charles Leclerc",
+    "nationality": "Monegasque",
+    "constructor": "Ferrari",
+    "starts": 24,
+    "race_points": 327.0,
+    "wins": 3,
+    "podiums": 13,
+    "dnf": 1,
+    "championship_points": 356.0,
+    "championship_position": 3
+   },
+   {
+    "driver_id": 857,
+    "driver": "Oscar Piastri",
+    "nationality": "Australian",
+    "constructor": "McLaren",
+    "starts": 24,
+    "race_points": 265.0,
+    "wins": 2,
+    "podiums": 8,
+    "dnf": 0,
+    "championship_points": 292.0,
+    "championship_position": 4
+   },
+   {
+    "driver_id": 832,
+    "driver": "Carlos Sainz",
+    "nationality": "Spanish",
+    "constructor": "Ferrari",
+    "starts": 23,
+    "race_points": 262.0,
+    "wins": 2,
+    "podiums": 9,
+    "dnf": 2,
+    "championship_points": 290.0,
+    "championship_position": 5
+   },
+   {
+    "driver_id": 847,
+    "driver": "George Russell",
+    "nationality": "British",
+    "constructor": "Mercedes",
+    "starts": 24,
+    "race_points": 226.0,
+    "wins": 2,
+    "podiums": 4,
+    "dnf": 2,
+    "championship_points": 245.0,
+    "championship_position": 6
+   },
+   {
+    "driver_id": 1,
+    "driver": "Lewis Hamilton",
+    "nationality": "British",
+    "constructor": "Mercedes",
+    "starts": 24,
+    "race_points": 207.0,
+    "wins": 2,
+    "podiums": 5,
+    "dnf": 2,
+    "championship_points": 223.0,
+    "championship_position": 7
+   },
+   {
+    "driver_id": 815,
+    "driver": "Sergio Pérez",
+    "nationality": "Mexican",
+    "constructor": "Red Bull",
+    "starts": 24,
+    "race_points": 138.0,
+    "wins": 0,
+    "podiums": 4,
+    "dnf": 4,
+    "championship_points": 152.0,
+    "championship_position": 8
+   },
+   {
+    "driver_id": 4,
+    "driver": "Fernando Alonso",
+    "nationality": "Spanish",
+    "constructor": "Aston Martin",
+    "starts": 24,
+    "race_points": 70.0,
+    "wins": 0,
+    "podiums": 0,
+    "dnf": 1,
+    "championship_points": 70.0,
+    "championship_position": 9
+   },
+   {
+    "driver_id": 842,
+    "driver": "Pierre Gasly",
+    "nationality": "French",
+    "constructor": "Alpine F1 Team",
+    "starts": 24,
+    "race_points": 40.0,
+    "wins": 0,
+    "podiums": 1,
+    "dnf": 4,
+    "championship_points": 42.0,
+    "championship_position": 10
+   }
+  ]
+ },
+ "q02_constructor_reliability": {
+  "rows_total": 10,
+  "rows": [
+   {
+    "constructor": "McLaren",
+    "starts": 48,
+    "finished": 48,
+    "dnf_incident": 0,
+    "dnf_technical_other": 0,
+    "dnf_rate_pct": 0.0
+   },
+   {
+    "constructor": "Sauber",
+    "starts": 48,
+    "finished": 44,
+    "dnf_incident": 1,
+    "dnf_technical_other": 3,
+    "dnf_rate_pct": 8.3
+   },
+   {
+    "constructor": "Ferrari",
+    "starts": 48,
+    "finished": 44,
+    "dnf_incident": 2,
+    "dnf_technical_other": 2,
+    "dnf_rate_pct": 8.3
+   },
+   {
+    "constructor": "Aston Martin",
+    "starts": 48,
+    "finished": 43,
+    "dnf_incident": 2,
+    "dnf_technical_other": 3,
+    "dnf_rate_pct": 10.4
+   },
+   {
+    "constructor": "Haas F1 Team",
+    "starts": 48,
+    "finished": 43,
+    "dnf_incident": 4,
+    "dnf_technical_other": 1,
+    "dnf_rate_pct": 10.4
+   },
+   {
+    "constructor": "Mercedes",
+    "starts": 48,
+    "finished": 43,
+    "dnf_incident": 2,
+    "dnf_technical_other": 3,
+    "dnf_rate_pct": 10.4
+   },
+   {
+    "constructor": "Red Bull",
+    "starts": 48,
+    "finished": 42,
+    "dnf_incident": 4,
+    "dnf_technical_other": 2,
+    "dnf_rate_pct": 12.5
+   },
+   {
+    "constructor": "Alpine F1 Team",
+    "starts": 48,
+    "finished": 42,
+    "dnf_incident": 2,
+    "dnf_technical_other": 4,
+    "dnf_rate_pct": 12.5
+   },
+   {
+    "constructor": "RB F1 Team",
+    "starts": 48,
+    "finished": 41,
+    "dnf_incident": 2,
+    "dnf_technical_other": 5,
+    "dnf_rate_pct": 14.6
+   },
+   {
+    "constructor": "Williams",
+    "starts": 47,
+    "finished": 35,
+    "dnf_incident": 7,
+    "dnf_technical_other": 5,
+    "dnf_rate_pct": 25.5
+   }
+  ]
+ },
+ "q03_positions_gained": {
+  "rows_total": 22,
+  "rows": [
+   {
+    "driver": "Franco Colapinto",
+    "constructor": "Williams",
+    "classified_starts": 5,
+    "avg_grid": 13.8,
+    "avg_finish": 10.6,
+    "avg_positions_gained": 3.2,
+    "best_gain": 6
+   },
+   {
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes",
+    "classified_starts": 21,
+    "avg_grid": 7.86,
+    "avg_finish": 5.71,
+    "avg_positions_gained": 2.14,
+    "best_gain": 12
+   },
+   {
+    "driver": "Guanyu Zhou",
+    "constructor": "Sauber",
+    "classified_starts": 21,
+    "avg_grid": 17.29,
+    "avg_finish": 15.24,
+    "avg_positions_gained": 2.05,
+    "best_gain": 6
+   },
+   {
+    "driver": "Kevin Magnussen",
+    "constructor": "Haas F1 Team",
+    "classified_starts": 20,
+    "avg_grid": 14.1,
+    "avg_finish": 12.8,
+    "avg_positions_gained": 1.3,
+    "best_gain": 6
+   },
+   {
+    "driver": "Pierre Gasly",
+    "constructor": "Alpine F1 Team",
+    "classified_starts": 20,
+    "avg_grid": 12.75,
+    "avg_finish": 11.45,
+    "avg_positions_gained": 1.3,
+    "best_gain": 10
+   },
+   {
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "classified_starts": 23,
+    "avg_grid": 5.17,
+    "avg_finish": 3.91,
+    "avg_positions_gained": 1.26,
+    "best_gain": 16
+   },
+   {
+    "driver": "Logan Sargeant",
+    "constructor": "Williams",
+    "classified_starts": 12,
+    "avg_grid": 17.5,
+    "avg_finish": 16.67,
+    "avg_positions_gained": 0.83,
+    "best_gain": 5
+   },
+   {
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "classified_starts": 23,
+    "avg_grid": 3.65,
+    "avg_finish": 2.96,
+    "avg_positions_gained": 0.7,
+    "best_gain": 16
+   },
+   {
+    "driver": "Sergio Pérez",
+    "constructor": "Red Bull",
+    "classified_starts": 19,
+    "avg_grid": 8.11,
+    "avg_finish": 7.42,
+    "avg_positions_gained": 0.68,
+    "best_gain": 9
+   },
+   {
+    "driver": "Alexander Albon",
+    "constructor": "Williams",
+    "classified_starts": 16,
+    "avg_grid": 12.94,
+    "avg_finish": 12.38,
+    "avg_positions_gained": 0.56,
+    "best_gain": 7
+   }
+  ]
+ },
+ "q04_pole_conversion": {
+  "rows_total": 22,
+  "rows": [
+   {
+    "circuit": "Marina Bay Street Circuit",
+    "country": "Singapore",
+    "races": 14,
+    "wins_from_pole": 10,
+    "pole_win_pct": 71.4,
+    "avg_winner_grid": 1.64,
+    "worst_winner_grid": 5
+   },
+   {
+    "circuit": "Yas Marina Circuit",
+    "country": "UAE",
+    "races": 16,
+    "wins_from_pole": 11,
+    "pole_win_pct": 68.8,
+    "avg_winner_grid": 1.44,
+    "worst_winner_grid": 4
+   },
+   {
+    "circuit": "Circuit de Monaco",
+    "country": "Monaco",
+    "races": 15,
+    "wins_from_pole": 10,
+    "pole_win_pct": 66.7,
+    "avg_winner_grid": 1.47,
+    "worst_winner_grid": 3
+   },
+   {
+    "circuit": "Suzuka Circuit",
+    "country": "Japan",
+    "races": 14,
+    "wins_from_pole": 9,
+    "pole_win_pct": 64.3,
+    "avg_winner_grid": 1.43,
+    "worst_winner_grid": 3
+   },
+   {
+    "circuit": "Circuit de Barcelona-Catalunya",
+    "country": "Spain",
+    "races": 16,
+    "wins_from_pole": 10,
+    "pole_win_pct": 62.5,
+    "avg_winner_grid": 1.69,
+    "worst_winner_grid": 5
+   },
+   {
+    "circuit": "Circuit Gilles Villeneuve",
+    "country": "Canada",
+    "races": 13,
+    "wins_from_pole": 8,
+    "pole_win_pct": 61.5,
+    "avg_winner_grid": 2.08,
+    "worst_winner_grid": 7
+   },
+   {
+    "circuit": "Shanghai International Circuit",
+    "country": "China",
+    "races": 12,
+    "wins_from_pole": 7,
+    "pole_win_pct": 58.3,
+    "avg_winner_grid": 2.17,
+    "worst_winner_grid": 6
+   },
+   {
+    "circuit": "Red Bull Ring",
+    "country": "Austria",
+    "races": 13,
+    "wins_from_pole": 7,
+    "pole_win_pct": 53.8,
+    "avg_winner_grid": 1.77,
+    "worst_winner_grid": 4
+   },
+   {
+    "circuit": "Autódromo José Carlos Pace",
+    "country": "Brazil",
+    "races": 15,
+    "wins_from_pole": 8,
+    "pole_win_pct": 53.3,
+    "avg_winner_grid": 3.0,
+    "worst_winner_grid": 17
+   },
+   {
+    "circuit": "Autodromo Nazionale di Monza",
+    "country": "Italy",
+    "races": 16,
+    "wins_from_pole": 8,
+    "pole_win_pct": 50.0,
+    "avg_winner_grid": 2.69,
+    "worst_winner_grid": 10
+   }
+  ]
+ },
+ "q05_pit_stops": {
+  "rows_total": 10,
+  "rows": [
+   {
+    "constructor": "McLaren",
+    "pit_stops": 77,
+    "avg_pit_s": 23.921,
+    "best_pit_s": 17.573,
+    "diff_vs_field_s": -0.814
+   },
+   {
+    "constructor": "Alpine F1 Team",
+    "pit_stops": 71,
+    "avg_pit_s": 24.221,
+    "best_pit_s": 15.79,
+    "diff_vs_field_s": -0.514
+   },
+   {
+    "constructor": "Mercedes",
+    "pit_stops": 78,
+    "avg_pit_s": 24.25,
+    "best_pit_s": 17.596,
+    "diff_vs_field_s": -0.484
+   },
+   {
+    "constructor": "Ferrari",
+    "pit_stops": 75,
+    "avg_pit_s": 24.301,
+    "best_pit_s": 17.308,
+    "diff_vs_field_s": -0.434
+   },
+   {
+    "constructor": "Red Bull",
+    "pit_stops": 80,
+    "avg_pit_s": 24.357,
+    "best_pit_s": 17.222,
+    "diff_vs_field_s": -0.377
+   },
+   {
+    "constructor": "Aston Martin",
+    "pit_stops": 81,
+    "avg_pit_s": 24.713,
+    "best_pit_s": 17.901,
+    "diff_vs_field_s": -0.021
+   },
+   {
+    "constructor": "RB F1 Team",
+    "pit_stops": 72,
+    "avg_pit_s": 24.734,
+    "best_pit_s": 17.535,
+    "diff_vs_field_s": -0.001
+   },
+   {
+    "constructor": "Williams",
+    "pit_stops": 73,
+    "avg_pit_s": 25.205,
+    "best_pit_s": 17.745,
+    "diff_vs_field_s": 0.47
+   },
+   {
+    "constructor": "Sauber",
+    "pit_stops": 78,
+    "avg_pit_s": 25.748,
+    "best_pit_s": 18.938,
+    "diff_vs_field_s": 1.014
+   },
+   {
+    "constructor": "Haas F1 Team",
+    "pit_stops": 85,
+    "avg_pit_s": 25.77,
+    "best_pit_s": 18.145,
+    "diff_vs_field_s": 1.036
+   }
+  ]
+ },
+ "q06_teammate_battle": {
+  "rows_total": 22,
+  "rows": [
+   {
+    "driver": "Esteban Ocon",
+    "constructor": "Alpine F1 Team",
+    "head_to_head_races": 23,
+    "ahead_of_teammate": 13,
+    "ahead_pct": 56.5,
+    "points": 23.0,
+    "teammate_points": 34.0
+   },
+   {
+    "driver": "Pierre Gasly",
+    "constructor": "Alpine F1 Team",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 11,
+    "ahead_pct": 45.8,
+    "points": 40.0,
+    "teammate_points": 23.0
+   },
+   {
+    "driver": "Fernando Alonso",
+    "constructor": "Aston Martin",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 18,
+    "ahead_pct": 75.0,
+    "points": 70.0,
+    "teammate_points": 24.0
+   },
+   {
+    "driver": "Lance Stroll",
+    "constructor": "Aston Martin",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 6,
+    "ahead_pct": 25.0,
+    "points": 24.0,
+    "teammate_points": 70.0
+   },
+   {
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 15,
+    "ahead_pct": 62.5,
+    "points": 327.0,
+    "teammate_points": 268.0
+   },
+   {
+    "driver": "Carlos Sainz",
+    "constructor": "Ferrari",
+    "head_to_head_races": 23,
+    "ahead_of_teammate": 9,
+    "ahead_pct": 39.1,
+    "points": 262.0,
+    "teammate_points": 311.0
+   },
+   {
+    "driver": "Nico Hülkenberg",
+    "constructor": "Haas F1 Team",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 17,
+    "ahead_pct": 70.8,
+    "points": 36.0,
+    "teammate_points": 15.0
+   },
+   {
+    "driver": "Kevin Magnussen",
+    "constructor": "Haas F1 Team",
+    "head_to_head_races": 22,
+    "ahead_of_teammate": 5,
+    "ahead_pct": 22.7,
+    "points": 14.0,
+    "teammate_points": 36.0
+   },
+   {
+    "driver": "Lando Norris",
+    "constructor": "McLaren",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 16,
+    "ahead_pct": 66.7,
+    "points": 344.0,
+    "teammate_points": 265.0
+   },
+   {
+    "driver": "Oscar Piastri",
+    "constructor": "McLaren",
+    "head_to_head_races": 24,
+    "ahead_of_teammate": 8,
+    "ahead_pct": 33.3,
+    "points": 265.0,
+    "teammate_points": 344.0
+   }
+  ]
+ },
+ "q07_weather_impact": {
+  "rows_total": 73,
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "wet_races": 69,
+    "dry_races": 139,
+    "avg_gain_wet": 1.72,
+    "avg_gain_dry": -1.76,
+    "wet_advantage": 3.49
+   },
+   {
+    "driver": "Karun Chandhok",
+    "wet_races": 5,
+    "dry_races": 6,
+    "avg_gain_wet": 6.2,
+    "avg_gain_dry": 3.67,
+    "wet_advantage": 2.53
+   },
+   {
+    "driver": "Sébastien Buemi",
+    "wet_races": 14,
+    "dry_races": 24,
+    "avg_gain_wet": 1.93,
+    "avg_gain_dry": -0.5,
+    "wet_advantage": 2.43
+   },
+   {
+    "driver": "Jaime Alguersuari",
+    "wet_races": 14,
+    "dry_races": 24,
+    "avg_gain_wet": 3.14,
+    "avg_gain_dry": 0.88,
+    "wet_advantage": 2.27
+   },
+   {
+    "driver": "Heikki Kovalainen",
+    "wet_races": 22,
+    "dry_races": 38,
+    "avg_gain_wet": 2.59,
+    "avg_gain_dry": 0.53,
+    "wet_advantage": 2.06
+   },
+   {
+    "driver": "Brendon Hartley",
+    "wet_races": 9,
+    "dry_races": 15,
+    "avg_gain_wet": 2.33,
+    "avg_gain_dry": 0.33,
+    "wet_advantage": 2.0
+   },
+   {
+    "driver": "Jérôme d'Ambrosio",
+    "wet_races": 6,
+    "dry_races": 14,
+    "avg_gain_wet": 4.5,
+    "avg_gain_dry": 2.64,
+    "wet_advantage": 1.86
+   },
+   {
+    "driver": "Lucas di Grassi",
+    "wet_races": 8,
+    "dry_races": 11,
+    "avg_gain_wet": 3.75,
+    "avg_gain_dry": 2.0,
+    "wet_advantage": 1.75
+   },
+   {
+    "driver": "Sakon Yamamoto",
+    "wet_races": 3,
+    "dry_races": 4,
+    "avg_gain_wet": 5.0,
+    "avg_gain_dry": 3.25,
+    "wet_advantage": 1.75
+   },
+   {
+    "driver": "Franco Colapinto",
+    "wet_races": 3,
+    "dry_races": 5,
+    "avg_gain_wet": 3.0,
+    "avg_gain_dry": 1.4,
+    "wet_advantage": 1.6
+   }
+  ]
+ },
+ "q08_championship_progress": {
+  "rows_total": 5,
+  "rows": [
+   {
+    "round": 24,
+    "race": "Abu Dhabi Grand Prix",
+    "code": "VER",
+    "driver": "Max Verstappen",
+    "points": 437.0,
+    "position": 1,
+    "wins": 9
+   },
+   {
+    "round": 24,
+    "race": "Abu Dhabi Grand Prix",
+    "code": "NOR",
+    "driver": "Lando Norris",
+    "points": 374.0,
+    "position": 2,
+    "wins": 4
+   },
+   {
+    "round": 24,
+    "race": "Abu Dhabi Grand Prix",
+    "code": "LEC",
+    "driver": "Charles Leclerc",
+    "points": 356.0,
+    "position": 3,
+    "wins": 3
+   },
+   {
+    "round": 24,
+    "race": "Abu Dhabi Grand Prix",
+    "code": "PIA",
+    "driver": "Oscar Piastri",
+    "points": 292.0,
+    "position": 4,
+    "wins": 2
+   },
+   {
+    "round": 24,
+    "race": "Abu Dhabi Grand Prix",
+    "code": "SAI",
+    "driver": "Carlos Sainz",
+    "points": 290.0,
+    "position": 5,
+    "wins": 2
+   }
+  ]
+ },
+ "q09_fastest_laps": {
+  "rows_total": 32,
+  "rows": [
+   {
+    "circuit": "Bahrain International Circuit",
+    "country": "Bahrain",
+    "races": 11,
+    "year": 2020,
+    "driver": "George Russell",
+    "best_lap_s": 55.404,
+    "avg_lap_s": 98.019
+   },
+   {
+    "circuit": "Red Bull Ring",
+    "country": "Austria",
+    "races": 12,
+    "year": 2020,
+    "driver": "Carlos Sainz",
+    "best_lap_s": 65.619,
+    "avg_lap_s": 72.742
+   },
+   {
+    "circuit": "Autódromo José Carlos Pace",
+    "country": "Brazil",
+    "races": 9,
+    "year": 2018,
+    "driver": "Valtteri Bottas",
+    "best_lap_s": 70.54,
+    "avg_lap_s": 92.893
+   },
+   {
+    "circuit": "Circuit Park Zandvoort",
+    "country": "Netherlands",
+    "races": 4,
+    "year": 2021,
+    "driver": "Lewis Hamilton",
+    "best_lap_s": 71.097,
+    "avg_lap_s": 87.787
+   },
+   {
+    "circuit": "Circuit de Monaco",
+    "country": "Monaco",
+    "races": 9,
+    "year": 2021,
+    "driver": "Lewis Hamilton",
+    "best_lap_s": 72.909,
+    "avg_lap_s": 88.645
+   },
+   {
+    "circuit": "Circuit Gilles Villeneuve",
+    "country": "Canada",
+    "races": 8,
+    "year": 2019,
+    "driver": "Valtteri Bottas",
+    "best_lap_s": 73.078,
+    "avg_lap_s": 81.826
+   },
+   {
+    "circuit": "Autodromo Enzo e Dino Ferrari",
+    "country": "Italy",
+    "races": 4,
+    "year": 2020,
+    "driver": "Lewis Hamilton",
+    "best_lap_s": 75.484,
+    "avg_lap_s": 93.049
+   },
+   {
+    "circuit": "Hockenheimring",
+    "country": "Germany",
+    "races": 3,
+    "year": 2018,
+    "driver": "Lewis Hamilton",
+    "best_lap_s": 75.545,
+    "avg_lap_s": 87.372
+   },
+   {
+    "circuit": "Circuit de Barcelona-Catalunya",
+    "country": "Spain",
+    "races": 10,
+    "year": 2023,
+    "driver": "Max Verstappen",
+    "best_lap_s": 76.33,
+    "avg_lap_s": 87.768
+   },
+   {
+    "circuit": "Hungaroring",
+    "country": "Hungary",
+    "races": 10,
+    "year": 2020,
+    "driver": "Lewis Hamilton",
+    "best_lap_s": 76.627,
+    "avg_lap_s": 88.265
+   }
+  ]
+ },
+ "q10_driver_form": {
+  "rows_total": 16,
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "races": 5,
+    "points_last_n": 77.0,
+    "avg_points_last_n": 15.4,
+    "avg_finish_last_n": 3.8,
+    "avg_points_season": 16.63
+   },
+   {
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "races": 5,
+    "points_last_n": 71.0,
+    "avg_points_last_n": 14.2,
+    "avg_finish_last_n": 3.4,
+    "avg_points_season": 13.63
+   },
+   {
+    "driver": "George Russell",
+    "constructor": "Mercedes",
+    "races": 5,
+    "points_last_n": 69.0,
+    "avg_points_last_n": 13.8,
+    "avg_finish_last_n": 3.8,
+    "avg_points_season": 9.42
+   },
+   {
+    "driver": "Carlos Sainz",
+    "constructor": "Ferrari",
+    "races": 5,
+    "points_last_n": 66.0,
+    "avg_points_last_n": 13.2,
+    "avg_finish_last_n": 5.6,
+    "avg_points_season": 11.39
+   },
+   {
+    "driver": "Lando Norris",
+    "constructor": "McLaren",
+    "races": 5,
+    "points_last_n": 62.0,
+    "avg_points_last_n": 12.4,
+    "avg_finish_last_n": 5.0,
+    "avg_points_season": 14.33
+   },
+   {
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes",
+    "races": 5,
+    "points_last_n": 43.0,
+    "avg_points_last_n": 8.6,
+    "avg_finish_last_n": 6.4,
+    "avg_points_season": 8.63
+   },
+   {
+    "driver": "Pierre Gasly",
+    "constructor": "Alpine F1 Team",
+    "races": 5,
+    "points_last_n": 32.0,
+    "avg_points_last_n": 6.4,
+    "avg_finish_last_n": 9.0,
+    "avg_points_season": 1.67
+   },
+   {
+    "driver": "Oscar Piastri",
+    "constructor": "McLaren",
+    "races": 5,
+    "points_last_n": 30.0,
+    "avg_points_last_n": 6.0,
+    "avg_finish_last_n": 7.2,
+    "avg_points_season": 11.04
+   },
+   {
+    "driver": "Esteban Ocon",
+    "constructor": "Alpine F1 Team",
+    "races": 4,
+    "points_last_n": 18.0,
+    "avg_points_last_n": 4.5,
+    "avg_finish_last_n": 13.0,
+    "avg_points_season": 1.0
+   },
+   {
+    "driver": "Nico Hülkenberg",
+    "constructor": "Haas F1 Team",
+    "races": 5,
+    "points_last_n": 10.0,
+    "avg_points_last_n": 2.0,
+    "avg_finish_last_n": 12.2,
+    "avg_points_season": 1.5
+   }
+  ]
+ },
+ "dq01_duplicate_results": {
+  "rows_total": 85,
+  "rows": [
+   {
+    "race_id": 835,
+    "year": 1950,
+    "race": "Indianapolis 500",
+    "driver": "Tony Bettenhausen",
+    "rows_count": 2
+   },
+   {
+    "race_id": 838,
+    "year": 1950,
+    "race": "French Grand Prix",
+    "driver": "Louis Rosier",
+    "rows_count": 2
+   },
+   {
+    "race_id": 839,
+    "year": 1950,
+    "race": "Italian Grand Prix",
+    "driver": "Juan Fangio",
+    "rows_count": 2
+   },
+   {
+    "race_id": 839,
+    "year": 1950,
+    "race": "Italian Grand Prix",
+    "driver": "Alberto Ascari",
+    "rows_count": 2
+   },
+   {
+    "race_id": 828,
+    "year": 1951,
+    "race": "French Grand Prix",
+    "driver": "Juan Fangio",
+    "rows_count": 2
+   },
+   {
+    "race_id": 828,
+    "year": 1951,
+    "race": "French Grand Prix",
+    "driver": "Luigi Fagioli",
+    "rows_count": 2
+   },
+   {
+    "race_id": 828,
+    "year": 1951,
+    "race": "French Grand Prix",
+    "driver": "Alberto Ascari",
+    "rows_count": 2
+   },
+   {
+    "race_id": 831,
+    "year": 1951,
+    "race": "Italian Grand Prix",
+    "driver": "Nino Farina",
+    "rows_count": 2
+   },
+   {
+    "race_id": 817,
+    "year": 1952,
+    "race": "Swiss Grand Prix",
+    "driver": "Nino Farina",
+    "rows_count": 2
+   },
+   {
+    "race_id": 820,
+    "year": 1952,
+    "race": "French Grand Prix",
+    "driver": "Harry Schell",
+    "rows_count": 2
+   }
+  ]
+ },
+ "dq02_pit_after_retirement": {
+  "rows_total": 3,
+  "rows": [
+   {
+    "year": 2024,
+    "race": "São Paulo Grand Prix",
+    "driver": "Nico Hülkenberg",
+    "stop": 1,
+    "pit_lap": 25,
+    "laps_completed": 0
+   },
+   {
+    "year": 2024,
+    "race": "São Paulo Grand Prix",
+    "driver": "Nico Hülkenberg",
+    "stop": 2,
+    "pit_lap": 27,
+    "laps_completed": 0
+   },
+   {
+    "year": 2024,
+    "race": "São Paulo Grand Prix",
+    "driver": "Nico Hülkenberg",
+    "stop": 3,
+    "pit_lap": 29,
+    "laps_completed": 0
+   }
+  ]
+ },
+ "dq03_points_outside_top10": {
+  "rows_total": 0,
+  "rows": []
+ },
+ "dq04_missing_data": {
+  "rows_total": 0,
+  "rows": []
+ }
+}
