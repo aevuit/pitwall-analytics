@@ -1,0 +1,25 @@
+digraph C4cont {
+  rankdir=TB; dpi=160; nodesep=.5; ranksep=.8; compound=true;
+  graph [fontname="DejaVu Sans", fontsize=14, labelloc=t, label="C4 · Рівень 2: Діаграма контейнерів PitWall Analytics\n "];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fontcolor=white, color="#0b3d91", width=2.6, height=1.1];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155"];
+  users [label=<<B>Користувачі-аналітики</B><BR/><FONT POINT-SIZE="8">[Person]</FONT><BR/>Вболівальник, журналіст,<BR/>фентезі-гравець, аналітик команди>, fillcolor="#08427b"];
+  de    [label=<<B>Data-інженер / DevOps</B><BR/><FONT POINT-SIZE="8">[Person]</FONT>>, fillcolor="#08427b"];
+  subgraph cluster_sys { label="PitWall Analytics [Software System] · docker compose"; style="dashed,rounded"; color="#1168bd"; fontcolor="#1168bd"; fontsize=11;
+    dash [label=<<B>Dashboard</B><BR/><FONT POINT-SIZE="8">[Container: Python, Streamlit, Altair]</FONT><BR/><BR/>Інтерактивні графіки й таблиці;<BR/>дані отримує тільки через API>, fillcolor="#438dd5"];
+    api  [label=<<B>REST API</B><BR/><FONT POINT-SIZE="8">[Container: Python, FastAPI, SQLAlchemy]</FONT><BR/><BR/>11 GET-ендпоінтів, OpenAPI/Swagger;<BR/>виконує SQL-запити РГР 3>, fillcolor="#438dd5"];
+    etl  [label=<<B>ETL</B><BR/><FONT POINT-SIZE="8">[Container: Python, pandas]</FONT><BR/><BR/>Одноразовий запуск: створює схему,<BR/>завантажує CSV і погоду>, fillcolor="#438dd5"];
+    db   [label=<<B>База даних</B><BR/><FONT POINT-SIZE="8">[Container: PostgreSQL 16]</FONT><BR/><BR/>12 таблиць: races, results,<BR/>pit_stops, race_weather…>, fillcolor="#438dd5", shape=cylinder, style=filled];
+  }
+  kag [label=<<B>Kaggle CSV</B><BR/><FONT POINT-SIZE="8">[External System]</FONT><BR/>./data/raw/*.csv>, fillcolor="#8a8a8a", color="#6b6b6b"];
+  om  [label=<<B>Open-Meteo API</B><BR/><FONT POINT-SIZE="8">[External System]</FONT>>, fillcolor="#8a8a8a", color="#6b6b6b"];
+  {rank=same; users; de}
+  users -> dash [label="Переглядає дашборд\n[HTTP :8501]"];
+  users -> api  [label="Інтеграції, Swagger\n[HTTP/JSON :8000]", style=dashed];
+  de -> etl     [label="docker compose up"];
+  dash -> api   [label="GET /api/v1/…\n[HTTP/JSON]"];
+  api -> db     [label="SELECT (Q1–Q10, DQ)\n[SQL, psycopg2 :5432]"];
+  etl -> db     [label="CREATE / INSERT\n[SQL]"];
+  etl -> kag    [label="Читає CSV\n[volume]"];
+  etl -> om     [label="GET /v1/archive\n[JSON/HTTPS]"];
+}

@@ -1,0 +1,72 @@
+name: pitwall-analytics
+
+x-db-url: &db_url postgresql+psycopg2://${POSTGRES_USER:-pitwall}:${POSTGRES_PASSWORD:-pitwall}@db:5432/${POSTGRES_DB:-pitwall}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pitwall}
+      POSTGRES_USER: ${POSTGRES_USER:-pitwall}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pitwall}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  etl:                      # одноразовий контейнер: CSV Kaggle + Open-Meteo -> PostgreSQL
+    build:
+      context: .
+      dockerfile: etl/Dockerfile
+    environment:
+      DATABASE_URL: *db_url
+      RAW_DIR: /app/data/raw
+      SKIP_IF_LOADED: "1"
+      WEATHER_FROM_YEAR: ${WEATHER_FROM_YEAR:-2010}
+      SKIP_WEATHER: ${SKIP_WEATHER:-0}
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:                      # REST API (FastAPI) з SQL-запитами РГР 3
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      DATABASE_URL: *db_url
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      etl:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  dashboard:                # Streamlit, отримує дані лише через API
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    environment:
+      DATA_SOURCE: api
+      API_URL: http://api:8000/api/v1
+    ports:
+      - "${DASHBOARD_PORT:-8080}:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

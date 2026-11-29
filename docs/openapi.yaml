@@ -1,0 +1,527 @@
+openapi: 3.1.0
+info:
+  title: PitWall Analytics API
+  version: 1.0.0
+  description: |
+    REST API інформаційної системи PitWall Analytics (аналітика Формули-1).
+    Кожен ендпоінт виконує SQL-запит з РГР 3 і повертає результат у форматі
+    `{ "params": {...}, "count": N, "items": [...] }`. Усі ендпоінти — тільки читання (GET).
+servers:
+  - url: http://localhost:8000
+    description: Локальне розгортання (docker compose up)
+tags:
+  - name: seasons
+    description: Чемпіонат і сезони
+  - name: drivers
+    description: Аналітика пілотів
+  - name: constructors
+    description: Аналітика команд
+  - name: circuits
+    description: Аналітика трас
+  - name: weather
+    description: Вплив погоди
+  - name: service
+    description: Службові ендпоінти
+
+paths:
+  /health:
+    get:
+      tags: [service]
+      summary: Перевірка стану сервісу та з'єднання з БД
+      operationId: health
+      responses:
+        "200":
+          description: Сервіс працює
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons:
+    get:
+      tags: [seasons]
+      summary: Список сезонів, для яких є результати
+      operationId: listSeasons
+      responses:
+        "200":
+          description: Сезони, від новіших до старіших
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/Season" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/driver-standings:
+    get:
+      tags: [seasons]
+      summary: "Q1. Підсумки сезону по пілотах"
+      description: Use case «Переглянути підсумкову таблицю сезону». Запит q01_driver_standings.sql.
+      operationId: getDriverStandings
+      parameters:
+        - $ref: "#/components/parameters/Year"
+      responses:
+        "200":
+          description: Пілоти, впорядковані за місцем у чемпіонаті
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/DriverStanding" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/constructor-reliability:
+    get:
+      tags: [constructors]
+      summary: "Q2. Надійність команд (частка сходів)"
+      operationId: getConstructorReliability
+      parameters:
+        - $ref: "#/components/parameters/Year"
+        - name: min_starts
+          in: query
+          description: Мінімальна кількість стартів команди (HAVING)
+          schema: { type: integer, minimum: 1, maximum: 100, default: 10 }
+      responses:
+        "200":
+          description: Команди від найнадійнішої
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/ConstructorReliability" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/positions-gained:
+    get:
+      tags: [drivers]
+      summary: "Q3. Відіграні позиції від старту до фінішу"
+      operationId: getPositionsGained
+      parameters:
+        - $ref: "#/components/parameters/Year"
+        - name: min_starts
+          in: query
+          description: Мінімальна кількість класифікованих стартів
+          schema: { type: integer, minimum: 1, maximum: 30, default: 5 }
+      responses:
+        "200":
+          description: Пілоти за спаданням середньої кількості відіграних позицій
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/PositionsGained" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/circuits/pole-conversion:
+    get:
+      tags: [circuits]
+      summary: "Q4. Конверсія поулу в перемогу по трасах"
+      operationId: getPoleConversion
+      parameters:
+        - $ref: "#/components/parameters/FromYear"
+        - name: min_races
+          in: query
+          description: Мінімальна кількість гонок на трасі за період
+          schema: { type: integer, minimum: 1, maximum: 80, default: 5 }
+      responses:
+        "200":
+          description: Траси за спаданням частки перемог з поулу
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/PoleConversion" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/pit-stops:
+    get:
+      tags: [constructors]
+      summary: "Q5. Швидкість піт-стопів команд"
+      operationId: getPitStops
+      parameters:
+        - $ref: "#/components/parameters/Year"
+      responses:
+        "200":
+          description: Команди від найшвидшого середнього піт-стопу
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/PitStopStats" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/teammate-battle:
+    get:
+      tags: [drivers]
+      summary: "Q6. Дуель з напарником по команді"
+      operationId: getTeammateBattle
+      parameters:
+        - $ref: "#/components/parameters/Year"
+        - name: min_races
+          in: query
+          description: Мінімальна кількість спільних гонок
+          schema: { type: integer, minimum: 1, maximum: 30, default: 5 }
+      responses:
+        "200":
+          description: Пари пілот — команда
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/TeammateBattle" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/weather-impact:
+    get:
+      tags: [weather]
+      summary: "Q7. Вплив дощу на результати пілотів"
+      operationId: getWeatherImpact
+      parameters:
+        - name: from_year
+          in: query
+          description: Початковий сезон
+          schema: { type: integer, minimum: 1950, maximum: 2100, default: 2010 }
+        - name: wet_mm
+          in: query
+          description: Поріг добових опадів, з якого гонка вважається дощовою, мм
+          schema: { type: number, minimum: 0.1, maximum: 100, default: 1.0 }
+        - name: min_wet_races
+          in: query
+          description: Мінімальна кількість дощових (і сухих) гонок пілота
+          schema: { type: integer, minimum: 1, maximum: 50, default: 3 }
+      responses:
+        "200":
+          description: Пілоти за спаданням переваги в дощ
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/WeatherImpact" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/championship-progress:
+    get:
+      tags: [seasons]
+      summary: "Q8. Динаміка чемпіонату по етапах"
+      operationId: getChampionshipProgress
+      parameters:
+        - $ref: "#/components/parameters/Year"
+        - name: top
+          in: query
+          description: Кількість лідерів підсумкової таблиці
+          schema: { type: integer, minimum: 1, maximum: 20, default: 5 }
+      responses:
+        "200":
+          description: Накопичені очки після кожного етапу
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/ChampionshipPoint" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/circuits/fastest-laps:
+    get:
+      tags: [circuits]
+      summary: "Q9. Найшвидші гоночні кола на трасах"
+      operationId: getFastestLaps
+      parameters:
+        - name: from_year
+          in: query
+          description: Початковий сезон (дані про кола є з 1996 р.)
+          schema: { type: integer, minimum: 1996, maximum: 2100, default: 2015 }
+      responses:
+        "200":
+          description: Найкраще коло кожної траси
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/FastestLap" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/seasons/{year}/driver-form:
+    get:
+      tags: [drivers]
+      summary: "Q10. Форма пілотів за останні N етапів"
+      operationId: getDriverForm
+      parameters:
+        - $ref: "#/components/parameters/Year"
+        - name: last_races
+          in: query
+          description: Кількість останніх етапів сезону
+          schema: { type: integer, minimum: 1, maximum: 24, default: 5 }
+      responses:
+        "200":
+          description: Пілоти за спаданням очок за останні N етапів
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/DriverForm" }
+        "404": { $ref: "#/components/responses/SeasonNotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+  /api/v1/data-quality:
+    get:
+      tags: [service]
+      summary: Результати перевірок якості даних (DQ1–DQ4)
+      operationId: getDataQuality
+      parameters:
+        - name: from_year
+          in: query
+          description: Початковий сезон для перевірки повноти (DQ4)
+          schema: { type: integer, minimum: 1950, maximum: 2100, default: 2010 }
+      responses:
+        "200":
+          description: Перелік перевірок з кількістю порушень і прикладами
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/QualityCheck" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/DbUnavailable" }
+
+components:
+  parameters:
+    Year:
+      name: year
+      in: path
+      required: true
+      description: Сезон чемпіонату (рік)
+      schema: { type: integer, minimum: 1950, maximum: 2100, example: 2023 }
+    FromYear:
+      name: from_year
+      in: query
+      description: Початковий сезон періоду аналізу
+      schema: { type: integer, minimum: 1950, maximum: 2100, default: 2000 }
+
+  responses:
+    SeasonNotFound:
+      description: Сезону немає в базі даних
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { detail: "Сезон 2031 відсутній у базі даних" }
+    ValidationError:
+      description: Некоректні параметри (тип або діапазон)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ValidationError" }
+    DbUnavailable:
+      description: База даних недоступна або запит завершився помилкою
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { detail: "Помилка бази даних: OperationalError" }
+
+  schemas:
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail: { type: string }
+    ValidationError:
+      type: object
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            properties:
+              loc: { type: array, items: { type: string } }
+              msg: { type: string }
+              type: { type: string }
+    PageMeta:
+      type: object
+      required: [params, count, items]
+      properties:
+        params: { type: object, description: "Значення параметрів, з якими виконано запит" }
+        count: { type: integer, description: "Кількість елементів у items" }
+    Season:
+      type: object
+      properties:
+        year: { type: integer, example: 2023 }
+        races: { type: integer, description: "Кількість гонок з результатами" }
+    DriverStanding:
+      type: object
+      properties:
+        driver_id: { type: integer }
+        driver: { type: string }
+        nationality: { type: [string, "null"] }
+        constructor: { type: [string, "null"], description: "Команда на останньому етапі" }
+        starts: { type: integer }
+        race_points: { type: number, description: "Очки за гонки (без спринтів), бали" }
+        wins: { type: integer }
+        podiums: { type: integer }
+        dnf: { type: integer, description: "Некласифіковані фініші" }
+        championship_points: { type: [number, "null"], description: "Офіційні очки в чемпіонаті" }
+        championship_position: { type: [integer, "null"] }
+    ConstructorReliability:
+      type: object
+      properties:
+        constructor: { type: string }
+        starts: { type: integer }
+        finished: { type: integer }
+        dnf_incident: { type: integer, description: "Сходи через аварію/зіткнення" }
+        dnf_technical_other: { type: integer, description: "Сходи з технічних та інших причин" }
+        dnf_rate_pct: { type: number, description: "Частка сходів, %" }
+    PositionsGained:
+      type: object
+      properties:
+        driver: { type: string }
+        constructor: { type: string }
+        classified_starts: { type: integer }
+        avg_grid: { type: number }
+        avg_finish: { type: number }
+        avg_positions_gained: { type: number, description: "Сер. (старт − фініш), місць" }
+        best_gain: { type: integer }
+    PoleConversion:
+      type: object
+      properties:
+        circuit: { type: string }
+        country: { type: [string, "null"] }
+        races: { type: integer }
+        wins_from_pole: { type: integer }
+        pole_win_pct: { type: number, description: "%" }
+        avg_winner_grid: { type: number }
+        worst_winner_grid: { type: integer }
+    PitStopStats:
+      type: object
+      properties:
+        constructor: { type: string }
+        pit_stops: { type: integer }
+        avg_pit_s: { type: number, description: "Середній проїзд піт-лейну, с" }
+        best_pit_s: { type: number, description: "Найкращий проїзд, с" }
+        diff_vs_field_s: { type: number, description: "Різниця із середнім по пелотону, с" }
+    TeammateBattle:
+      type: object
+      properties:
+        driver: { type: string }
+        constructor: { type: string }
+        head_to_head_races: { type: integer }
+        ahead_of_teammate: { type: integer }
+        ahead_pct: { type: number, description: "%" }
+        points: { type: number }
+        teammate_points: { type: number }
+    WeatherImpact:
+      type: object
+      properties:
+        driver: { type: string }
+        wet_races: { type: integer }
+        dry_races: { type: integer }
+        avg_gain_wet: { type: [number, "null"] }
+        avg_gain_dry: { type: [number, "null"] }
+        wet_advantage: { type: [number, "null"], description: "Різниця (дощ − сухо), місць" }
+    ChampionshipPoint:
+      type: object
+      properties:
+        round: { type: integer }
+        race: { type: string }
+        code: { type: [string, "null"], description: "Трилітерний код пілота" }
+        driver: { type: string }
+        points: { type: number, description: "Накопичені очки після етапу" }
+        position: { type: [integer, "null"] }
+        wins: { type: integer }
+    FastestLap:
+      type: object
+      properties:
+        circuit: { type: string }
+        country: { type: [string, "null"] }
+        races: { type: integer }
+        year: { type: integer }
+        driver: { type: string }
+        best_lap_s: { type: number, description: "Найкраще коло, с" }
+        avg_lap_s: { type: number, description: "Середнє коло на трасі, с" }
+    DriverForm:
+      type: object
+      properties:
+        driver: { type: string }
+        constructor: { type: string }
+        races: { type: integer }
+        points_last_n: { type: number }
+        avg_points_last_n: { type: number }
+        avg_finish_last_n: { type: number }
+        avg_points_season: { type: [number, "null"] }
+    QualityCheck:
+      type: object
+      properties:
+        check: { type: string, example: dq01_duplicate_results }
+        description: { type: string }
+        violations: { type: integer }
+        sample: { type: array, items: { type: object }, description: "До 20 прикладів порушень" }

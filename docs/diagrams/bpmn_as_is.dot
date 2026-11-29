@@ -1,0 +1,35 @@
+digraph AS_IS {
+  rankdir=LR; newrank=true; compound=true; nodesep=0.35; ranksep=0.35; dpi=170;
+  graph [fontname="DejaVu Sans", fontsize=13, labelloc=t, label="BPMN AS-IS: Підготовка аналітичного прев'ю до Гран-прі (без ІС)\n "];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9];
+  node [shape=box, style="rounded,filled", fillcolor="#fff7ed", color="#9a3412", width=1.5, height=0.65];
+
+  subgraph cluster_j { label="Спортивний журналіст"; labeljust=l; labelloc=b; style=filled; fillcolor="#f8fafc"; color="#475569";
+    s  [shape=circle, label="", width=.35, fillcolor="#dcfce7", color="#166534", penwidth=1.5, xlabel="Отримано завдання\nна прев'ю"];
+    t1 [label="Знайти результати\nминулих гонок\nна трасі (кілька сайтів)"];
+    t2 [label="Скопіювати таблиці\nв Excel вручну"];
+    t3 [label="Знайти архів погоди\nна дати гонок"];
+    t4 [label="Вручну порахувати\nстатистику (поул→\nперемога, піт-стопи)"];
+    t5 [label="Побудувати графіки"];
+    t6 [label="Написати текст\nпрев'ю"];
+    t8 [label="Виправити помилки\nу цифрах"];
+  }
+  subgraph cluster_e { label="Редактор"; labeljust=l; style=filled; fillcolor="#f8fafc"; color="#475569";
+    t7 [label="Перевірити факти\nта цифри"];
+    g  [shape=diamond, label="X", width=.5, height=.5, fixedsize=true, fillcolor="#fef9c3", color="#854d0e", xlabel="Є помилки?"];
+    t9 [label="Опублікувати\nматеріал"];
+    e  [shape=circle, label="", width=.35, fillcolor="#fee2e2", color="#991b1b", penwidth=3.5, xlabel="Прев'ю\nопубліковано"];
+  }
+  subgraph cluster_x { label="Зовнішні джерела (сайти статистики, Wikipedia, сайти погоди)"; labeljust=l; style="filled,dashed"; fillcolor="#f1f5f9"; color="#64748b";
+    x1 [label="Вебсторінки\nрезультатів", fillcolor="#e2e8f0", color="#64748b"];
+    x2 [label="Архів погоди", fillcolor="#e2e8f0", color="#64748b"];
+  }
+  s -> t1 -> t2 -> t3 -> t4 -> t5 -> t6 -> t7 -> g;
+  g -> t9 [label="ні"]; t9 -> e;
+  g -> t8 [label="так"]; t8 -> t7;
+  edge [style=dashed, arrowhead=empty, arrowtail=odot, dir=both, color="#64748b"];
+  t1 -> x1 [label="запит сторінок", constraint=false];
+  t3 -> x2 [label="пошук", constraint=false];
+  {rank=same; t1; x1} {rank=same; t3; x2}
+}

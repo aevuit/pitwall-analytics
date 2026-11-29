@@ -1,0 +1,19 @@
+digraph C4ctx {
+  rankdir=TB; dpi=160; nodesep=.6; ranksep=.9;
+  graph [fontname="DejaVu Sans", fontsize=14, labelloc=t, label="C4 · Рівень 1: Діаграма контексту системи PitWall Analytics\n "];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fontcolor=white, color="#0b3d91", width=2.6, height=1.1];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155"];
+  users [label=<<B>Користувачі-аналітики</B><BR/><FONT POINT-SIZE="8">[Person]</FONT><BR/><BR/>Вболівальники, спортивні журналісти,<BR/>гравці фентезі-ліг, аналітики команд>, fillcolor="#08427b", shape=box];
+  de    [label=<<B>Data-інженер</B><BR/><FONT POINT-SIZE="8">[Person]</FONT><BR/><BR/>Завантажує й перевіряє дані>, fillcolor="#08427b"];
+  adm   [label=<<B>Адміністратор (DevOps)</B><BR/><FONT POINT-SIZE="8">[Person]</FONT><BR/><BR/>Розгортає та підтримує систему>, fillcolor="#08427b"];
+  sys   [label=<<B>PitWall Analytics</B><BR/><FONT POINT-SIZE="8">[Software System]</FONT><BR/><BR/>Зберігає історію Ф-1 і погоду, виконує<BR/>аналітичні запити, показує дашборди та API>, fillcolor="#1168bd", width=3.6, height=1.4];
+  kag   [label=<<B>Kaggle: F1 World Championship</B><BR/><FONT POINT-SIZE="8">[External System]</FONT><BR/><BR/>14 CSV-таблиць: гонки, пілоти,<BR/>команди, результати, піт-стопи>, fillcolor="#8a8a8a", color="#6b6b6b"];
+  om    [label=<<B>Open-Meteo Historical API</B><BR/><FONT POINT-SIZE="8">[External System]</FONT><BR/><BR/>Добова погода за координатами<BR/>і датою (JSON/HTTPS)>, fillcolor="#8a8a8a", color="#6b6b6b"];
+  {rank=same; users; de; adm}
+  {rank=same; kag; om}
+  users -> sys [label="Переглядає статистику\n[HTTPS, браузер]"];
+  de -> sys   [label="Запускає ETL,\nперевіряє якість даних"];
+  adm -> sys  [label="Розгортає\n[docker compose]"];
+  sys -> kag  [label="Імпортує CSV-архів\n[файли]"];
+  sys -> om   [label="Отримує погоду в день гонки\n[JSON/HTTPS]"];
+}

@@ -1,0 +1,38 @@
+digraph TO_BE {
+  rankdir=LR; newrank=true; nodesep=0.35; ranksep=0.35; dpi=170;
+  graph [fontname="DejaVu Sans", fontsize=13, labelloc=t, label="BPMN TO-BE: Підготовка аналітичного прев'ю до Гран-прі з PitWall Analytics\n "];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9];
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#1d4ed8", width=1.5, height=0.65];
+
+  subgraph cluster_j { label="Спортивний журналіст"; labeljust=l; labelloc=b; style=filled; fillcolor="#f8fafc"; color="#475569";
+    s  [shape=circle, label="", width=.35, fillcolor="#dcfce7", color="#166534", penwidth=1.5, xlabel="Отримано завдання\nна прев'ю"];
+    j1 [label="Відкрити дашборд,\nобрати сезон і трасу"];
+    j2 [label="Переглянути статистику\nтраси, форму пілотів,\nвплив погоди"];
+    j3 [label="Експортувати графіки\nі таблиці"];
+    j4 [label="Написати текст\nпрев'ю"];
+    j5 [label="Виправити текст"];
+  }
+  subgraph cluster_s { label="ІС PitWall Analytics"; labeljust=l; style=filled; fillcolor="#e0f2fe"; color="#0369a1";
+    ts [shape=circle, label="⏱", width=.35, fillcolor="#dcfce7", color="#166534", xlabel="Після\nкожного етапу"];
+    p0 [label="ETL: завантажити\nрезультати та погоду", fillcolor="#dbeafe"];
+    p1 [label="Виконати аналітичні\nзапити (Q4, Q7, Q9, Q10)", fillcolor="#dbeafe"];
+    p2 [label="Повернути таблиці\nта графіки", fillcolor="#dbeafe"];
+    p3 [label="Надати дані\nза посиланням", fillcolor="#dbeafe"];
+  }
+  subgraph cluster_e { label="Редактор"; labeljust=l; style=filled; fillcolor="#f8fafc"; color="#475569";
+    e1 [label="Звірити цифри\nз дашбордом"];
+    g  [shape=diamond, label="X", width=.5, height=.5, fixedsize=true, fillcolor="#fef9c3", color="#854d0e", xlabel="Є\nзауваження?"];
+    e2 [label="Опублікувати\nматеріал"];
+    e  [shape=circle, label="", width=.35, fillcolor="#fee2e2", color="#991b1b", penwidth=3.5, xlabel="Прев'ю\nопубліковано"];
+  }
+  s -> j1 -> j2 -> j3 -> j4 -> e1 -> g;
+  g -> e2 [label="ні"]; e2 -> e;
+  g -> j5 [label="так"]; j5 -> e1;
+  ts -> p0; p1 -> p2;
+  edge [style=dashed, arrowhead=empty, arrowtail=odot, dir=both, color="#0369a1", constraint=false];
+  j1 -> p1 [label="запит (сезон, траса)"];
+  p2 -> j2 [label="результати"];
+  e1 -> p3 [label="перевірка"];
+  {rank=same; j1; p1} {rank=same; j2; p2} {rank=same; e1; p3} {rank=same; s; ts}
+}
